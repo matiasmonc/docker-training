@@ -30,3 +30,5 @@ services:
 
 ## PARA LEVANTAR ESTE DOCKER-COMPOSE, SE DEBE EJECUTAR EL SIGUIENTE COMANDO:
 ## docker compose up
+
+## Este archivo es creado en el curso Docker - Guía práctica de uso para desarrolladores de Fernando Herrera (Udemy)

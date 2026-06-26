@@ -1,0 +1,44 @@
+## Versión de Yaml
+version: "3.4"
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb
+    ## Comandos necesarios para simular un cluster
+    command: ["--replSet", "rs0", "--bind_ip_all", "--port","27017"]
+    ports:
+      - 27017:27017
+    ## Esta línea también es necesaria para levantar el cluster
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ## Instrucción necesaria para checkear la sanidad del contenedor, y poder revisar en la consola del docker si algo ocurre al levantar
+    healthcheck:
+      test: echo "try { rs.status() } catch (err) { rs.initiate({_id:'rs0',members:[{_id:0,host:'host.docker.internal:27017'}]}) }" | mongosh --port 27017 --quiet  
+      interval: 5s
+      timeout: 30s
+      start_period: 0s
+      start_interval: 1s
+      retries: 30
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+
+volumes:
+  ## Con driver: local indico que la data que voy generando se guardará en mi dispositivo local.
+  mongodb_data:
+    driver: local
+  mongodb_config:
+    driver: local
+
+networks:
+  default:
+    name: microserviceNetwork
+  
+
+## PARA LEVANTAR ESTE DOCKER-COMPOSE, SE DEBE EJECUTAR EL SIGUIENTE COMANDO:
+## docker compose up -d
+
+
+
+## Este archivo es creado en el curso  Microservices con ASP.NET Core y Event Driven Architecture de .Net University (Udemy)
